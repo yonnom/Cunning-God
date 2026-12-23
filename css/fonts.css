@@ -1,0 +1,5 @@
+/* 갈무리 글꼴 (SIL OFL 1.1, fonts/LICENSE.txt). 인터넷 없이도 같은 글씨로 보이게 게임 안에 넣는다 (베타버전 46) */
+@font-face{font-family:Galmuri9;font-weight:400;font-display:swap;src:url('../fonts/Galmuri9.woff2') format('woff2')}
+@font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url('../fonts/Galmuri11.woff2') format('woff2')}
+@font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url('../fonts/Galmuri11-Bold.woff2') format('woff2')}
+@font-face{font-family:Galmuri14;font-weight:400;font-display:swap;src:url('../fonts/Galmuri14.woff2') format('woff2')}

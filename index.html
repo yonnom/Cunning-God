@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script>
+// 휴대폰은 모두 폭 390 기준으로 그린 뒤 화면에 맞춰 늘리거나 줄인다. 기종이 달라도 배치가 같다 (베타버전 48)
+// 태블릿·펼친 폴더블(짧은 쪽 500 초과)과 컴퓨터는 원래 크기 그대로
+(function(){
+  var m = document.querySelector('meta[name=viewport]'), base = m.content;
+  function fit(){
+    var phone = Math.min(screen.width, screen.height) <= 500;
+    var c = phone ? 'width=390, user-scalable=no' : base;
+    if (navigator.standalone) c += ', viewport-fit=cover';   // 아이폰 홈 화면 앱: 맨 아래까지 채운다 (아이폰 테스트 1)
+    if (m.content !== c) m.content = c;
+  }
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+<title>컨닝의 신</title>
+<!-- 홈 화면에 추가하면 주소창 없이 전체 화면으로 열린다 (아이폰 테스트 1) -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="컨닝의 신">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1d1410">
+<meta name="claude:search" content="컨닝의 신은 픽셀아트 교실에서 자동으로 컨닝을 반복해 돈을 벌고 감독관 45명을 넘는 세로형 방치형 클리커 게임이다. 컨닝 도구를 뽑아 합성하고, 조력자를 고용해 자리에 앉히고, 화살 피하기 검증 미니게임을 한다. 레트로 픽셀 그래픽의 모바일 아이들 게임.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene-wrap">
+    <canvas id="scene" width="180" height="192"></canvas>
+    <div id="nametags"></div>
+    <canvas id="front" width="180" height="192"></canvas>
+    <div id="metag"></div>
+    <div id="hud">
+      <div id="hud-left">
+        <div class="adrow"><button id="btn-ad" class="hbtn" data-act="ad"><img data-icon="tv"><span id="ad-label">×2</span></button></div>
+        <div class="cur" data-info="money"><img data-icon="coin"><b id="v-money">0</b></div>
+        <div class="cur" data-info="dia"><img data-icon="gem"><b id="v-dia">0</b></div>
+        <div class="cur" data-info="notes"><img data-icon="note"><b id="v-notes">0</b></div>
+        <div class="rate" id="v-rate" data-info="rate">성공 0%</div>
+        <div class="rate" id="v-acc" data-info="acc">정답 30%</div>
+        <button id="quest" data-act="quest" aria-label="퀘스트"><span class="qh"><b>퀘스트</b><span id="q-rw"></span></span><span id="q-text"></span><span class="qbar"><i id="q-bar"></i><span id="q-num"></span></span></button>
+      </div>
+      <div id="hud-right">
+        <button class="hbtn sq" data-act="mail" aria-label="우편"><img data-icon="mail"></button>
+        <button class="hbtn sq" data-act="album" aria-label="앨범 (씬 다시 보기)"><img data-icon="album"></button>
+        <button class="hbtn sq" data-act="shop" aria-label="상점"><img data-icon="cart"></button>
+        <button class="hbtn sq" data-act="settings" aria-label="설정"><img data-icon="gear"></button>
+      </div>
+      <div id="board">
+        <div id="b-name" data-info="sup"></div>
+        <div id="b-exam" data-info="exam"></div>
+        <div id="b-pay" data-info="pay"></div>
+        <div id="b-stat" data-info="stat"></div>
+        <div id="b-prog" data-info="prog"><i id="b-bar"></i><span id="b-prog-t"></span></div>
+      </div>
+      <button id="nav-prev" class="navb" data-act="prev" aria-label="이전 감독관">◀</button>
+      <button id="nav-next" class="navb" data-act="next" aria-label="다음 감독관">▶</button>
+      <div id="floats"></div>
+      <div id="place-banner" hidden></div>
+    </div>
+  </div>
+  <div id="panel"></div>
+  <nav id="tabs">
+    <button data-tab="gacha"><img data-icon="t_gacha"><span>뽑기</span></button>
+    <button data-tab="aux"><img data-icon="t_aux"><span>보조</span></button>
+    <button data-tab="helper"><img data-icon="t_helper"><span>조력자</span></button>
+    <button data-tab="upgrade"><img data-icon="t_upgrade"><span>강화</span></button>
+    <button data-tab="verify"><img data-icon="t_verify"><span>검증</span></button>
+  </nav>
+</div>
+<div id="layer"></div>
+<div id="toast" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/format.js"></script>
+<script src="js/save.js"></script>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/art_people.js"></script>
+<script src="js/art_portrait.js"></script>
+<script src="js/art_seat.js"></script>
+<script src="js/art_icons.js"></script>
+<script src="js/art_room.js"></script>
+<script src="js/art_themes.js"></script>
+<script src="js/art_cheat.js"></script>
+<script src="js/art_detail.js"></script>
+<script src="js/game.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/verify.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/native.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
